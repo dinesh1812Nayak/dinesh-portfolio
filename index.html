@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dinesh Kumar Nayak — Portfolio Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --purple: #c87c1e;
+            --pink: #EC4899;
+            --cyan: #0a1d20;
+            --green: #10B981;
+            --orange: #3b2807;
+            --bg: #0F0F1A;
+            --card: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #F1F5F9;
+            --muted: #94A3B8;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* ── BACKGROUND BLOBS ── */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::before {
+            width: 500px;
+            height: 500px;
+            background: var(--purple);
+            top: -150px;
+            left: -150px;
+        }
+
+        body::after {
+            width: 400px;
+            height: 400px;
+            background: var(--cyan);
+            bottom: -100px;
+            right: -100px;
+        }
+
+        /* ── MAIN GRID ── */
+        .dashboard {
+            position: relative;
+            z-index: 1;
+            width: 100vw;
+            height: 100vh;
+            display: grid;
+            grid-template-columns: 260px 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 14px;
+            padding: 18px;
+        }
+
+        /* ── CARD BASE ── */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px 22px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        /* ── PROFILE CARD ── */
+        .profile {
+            grid-row: 1 / 3;
+            grid-column: 1;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            background: linear-gradient(160deg, rgba(124, 58, 237, 0.25) 0%, rgba(236, 72, 153, 0.15) 100%);
+            border-color: rgba(124, 58, 237, 0.35);
+            justify-content: center;
+        }
+
+        .avatar {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 6px;
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.5);
+            flex-shrink: 0;
+        }
+
+        .profile h1 {
+            font-size: 19px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .profile .role {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .divider {
+            width: 60%;
+            height: 1px;
+            background: var(--border);
+            margin: 10px auto;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--muted);
+            margin: 3px 0;
+        }
+
+        .contact-row .icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .objective {
+            font-size: 11.5px;
+            color: var(--muted);
+            line-height: 1.55;
+            text-align: center;
+            margin-top: 6px;
+        }
+
+        .strength-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        .pill {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 10.5px;
+            font-weight: 600;
+        }
+
+        .pill-purple {
+            background: rgba(1, 224, 1, 0.2);
+            color: #c084fc;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        .pill-pink {
+            background: rgba(236, 72, 153, 0.2);
+            color: #f9a8d4;
+            border: 1px solid rgba(236, 72, 153, 0.3);
+        }
+
+        .pill-cyan {
+            background: rgba(6, 182, 212, 0.2);
+            color: #67e8f9;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .pill-green {
+            background: rgba(16, 185, 129, 0.2);
+            color: #052f1e;
+            border: 1px solid rgba(98, 255, 203, 0.3);
+        }
+
+        /* ── SKILLS CARD ── */
+        .skills {
+            border-color: rgba(6, 182, 212, 0.3);
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.08) 0%, rgba(16, 185, 129, 0.06) 100%);
+        }
+
+        .skills .card-title {
+            color: var(--cyan);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            flex: 1;
+        }
+
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .skill-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .skill-label {
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        /* ── EDUCATION CARD ── */
+        .education {
+            border-color: rgba(245, 158, 11, 0.3);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(236, 72, 153, 0.05) 100%);
+        }
+
+        .education .card-title {
+            color: var(--orange);
+        }
+
+        .edu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .edu-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .edu-badge {
+            min-width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .edu-info h3 {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .edu-info p {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .badge-b {
+            background: rgba(124, 58, 237, 0.25);
+            color: #c084fc;
+        }
+
+        .badge-12 {
+            background: rgba(16, 185, 129, 0.25);
+            color: #6ee7b7;
+        }
+
+        .badge-10 {
+            background: rgba(245, 158, 11, 0.25);
+            color: #fde68a;
+        }
+
+        /* ── PROJECTS CARD ── */
+        .projects {
+            border-color: rgba(16, 185, 129, 0.3);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(6, 182, 212, 0.05) 100%);
+        }
+
+        .projects .card-title {
+            color: var(--green);
+        }
+
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .project-item {
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .project-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .project-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .project-item h3 {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .project-item p {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .tech-tags {
+            display: flex;
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .tag {
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 9.5px;
+            font-weight: 700;
+        }
+
+        /* ── STATS CARD ── */
+        .stats {
+            border-color: rgba(236, 72, 153, 0.3);
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.08) 0%, rgba(124, 58, 237, 0.06) 100%);
+        }
+
+        .stats .card-title {
+            color: var(--pink);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .stat-box {
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-number {
+            font-size: 26px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* ── PULSING DOT ── */
+        .pulse {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+            }
+
+            70% {
+                box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+
+        .status-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--green);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* ══════════════════════════════════════════
+       🤖  AI CHATBOT WIDGET
+    ══════════════════════════════════════════ */
+
+        /* Floating button */
+        #chat-fab {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 1000;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 6px 28px rgba(124, 58, 237, 0.55);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        #chat-fab:hover {
+            transform: scale(1.12);
+            box-shadow: 0 10px 36px rgba(124, 58, 237, 0.75);
+        }
+
+        #chat-fab .fab-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--green);
+            border: 2px solid var(--bg);
+            animation: pulse 2s infinite;
+        }
+
+        /* Chat window */
+        #chat-window {
+            position: fixed;
+            bottom: 96px;
+            right: 28px;
+            z-index: 999;
+            width: 360px;
+            height: 480px;
+            background: rgba(15, 15, 26, 0.97);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(124, 58, 237, 0.4);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(124, 58, 237, 0.15);
+            transition: opacity 0.25s, transform 0.25s;
+            transform-origin: bottom right;
+        }
+
+        #chat-window.hidden {
+            opacity: 0;
+            transform: scale(0.88) translateY(14px);
+            pointer-events: none;
+        }
+
+        /* Chat header */
+        .chat-header {
+            padding: 14px 18px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.3), rgba(236, 72, 153, 0.2));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .chat-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .chat-header-info h3 {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .chat-header-info span {
+            font-size: 10px;
+            color: var(--green);
+            font-weight: 600;
+        }
+
+        .chat-close {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 18px;
+            cursor: pointer;
+            line-height: 1;
+            padding: 2px 6px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .chat-close:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text);
+        }
+
+        /* Messages area */
+        #chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px 14px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(124, 58, 237, 0.4) transparent;
+        }
+
+        #chat-messages::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        #chat-messages::-webkit-scrollbar-thumb {
+            background: rgba(124, 58, 237, 0.4);
+            border-radius: 4px;
+        }
+
+        .msg {
+            max-width: 85%;
+            padding: 9px 13px;
+            border-radius: 14px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .msg.bot {
+            background: rgba(124, 58, 237, 0.15);
+            border: 1px solid rgba(124, 58, 237, 0.25);
+            color: var(--text);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .msg.user {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.45), rgba(236, 72, 153, 0.35));
+            border: 1px solid rgba(236, 72, 153, 0.25);
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        /* Typing indicator */
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+            padding: 10px 14px;
+            background: rgba(124, 58, 237, 0.1);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            border-radius: 14px;
+            border-bottom-left-radius: 4px;
+            align-self: flex-start;
+        }
+
+        .typing-dots span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #c084fc;
+            animation: blink 1.2s infinite;
+        }
+
+        .typing-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes blink {
+
+            0%,
+            80%,
+            100% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+
+            40% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        /* Suggestion chips */
+        .suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 8px 14px 0;
+        }
+
+        .chip {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 10.5px;
+            font-weight: 600;
+            cursor: pointer;
+            background: rgba(6, 182, 212, 0.1);
+            color: #67e8f9;
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            transition: background 0.2s, transform 0.15s;
+            white-space: nowrap;
+        }
+
+        .chip:hover {
+            background: rgba(6, 182, 212, 0.22);
+            transform: translateY(-1px);
+        }
+
+        /* Input area */
+        .chat-input-area {
+            padding: 10px 12px 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            display: flex;
+            gap: 8px;
+            align-items: flex-end;
+            flex-shrink: 0;
+        }
+
+        #chat-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 12.5px;
+            padding: 9px 12px;
+            resize: none;
+            outline: none;
+            max-height: 80px;
+            line-height: 1.4;
+            transition: border-color 0.2s;
+        }
+
+        #chat-input::placeholder {
+            color: var(--muted);
+        }
+
+        #chat-input:focus {
+            border-color: rgba(124, 58, 237, 0.5);
+        }
+
+        #chat-send {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            border: none;
+            cursor: pointer;
+            color: #fff;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.15s, opacity 0.2s;
+        }
+
+        #chat-send:hover {
+            transform: scale(1.08);
+        }
+
+        #chat-send:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard">
+
+        <!-- ── PROFILE ── -->
+        <div class="card profile">
+            <div class="avatar">DK</div>
+            <h1>Dinesh Kumar<br />Nayak</h1>
+            <div class="role">B.Tech Student &amp; Developer</div>
+            <div class="status-row"><span class="pulse"></span> Open to Opportunities</div>
+            <div class="divider"></div>
+            <div class="contact-row">
+                <span class="icon" style="background:rgba(124,58,237,0.2)">📧</span>
+                dinesh@example.com
+            </div>
+            <div class="contact-row">
+                <span class="icon" style="background:rgba(236,72,153,0.2)">📱</span>
+                +91-XXXXXXXXXX
+            </div>
+            <div class="divider"></div>
+            <p class="objective">Motivated B.Tech student seeking an opportunity to apply programming and technical
+                skills to contribute effectively to organizational growth.</p>
+            <div class="divider"></div>
+            <div
+                style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">
+                Strengths</div>
+            <div class="strength-pills">
+                <span class="pill pill-purple">Quick Learner</span>
+                <span class="pill pill-pink">Problem Solver</span>
+                <span class="pill pill-cyan">Team Player</span>
+                <span class="pill pill-green">Communication</span>
+            </div>
+        </div>
+
+        <!-- ── SKILLS ── -->
+        <div class="card skills">
+            <div class="card-title">⚡ Technical Skills</div>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-icon" style="background:rgba(245,158,11,0.2);color:#fde68a;">Py</div>
+                    <span class="skill-label">Python</span>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon" style="background:rgba(236,72,153,0.2);color:#f9a8d4;">Jv</div>
+                    <span class="skill-label">Java</span>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon" style="background:rgba(6,182,212,0.2);color:#67e8f9;">C++</div>
+                    <span class="skill-label">C++</span>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon" style="background:rgba(249,115,22,0.2);color:#fdba74;">&lt;/&gt;</div>
+                    <span class="skill-label">HTML</span>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon" style="background:rgba(99,102,241,0.2);color:#a5b4fc;">CSS</div>
+                    <span class="skill-label">CSS</span>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon" style="background:rgba(16,185,129,0.2);color:#6ee7b7;">DB</div>
+                    <span class="skill-label">MySQL</span>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon" style="background:rgba(124,58,237,0.2);color:#c084fc;">C</div>
+                    <span class="skill-label">C</span>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon" style="background:rgba(239,68,68,0.2);color:#fca5a5;">🖥</div>
+                    <span class="skill-label">Dev</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── EDUCATION ── -->
+        <div class="card education">
+            <div class="card-title">🎓 Education</div>
+            <div class="edu-list">
+                <div class="edu-item">
+                    <div class="edu-badge badge-b">B</div>
+                    <div class="edu-info">
+                        <h3>B.Tech Engineering</h3>
+                        <p>Engineering College &nbsp;|&nbsp; 2022–2026</p>
+                        <p style="color:#c084fc;font-weight:700;">CGPA: 8.0 (Pursuing)</p>
+                    </div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-badge badge-12">12</div>
+                    <div class="edu-info">
+                        <h3>Intermediate (12th)</h3>
+                        <p>Binayak College &nbsp;|&nbsp; 2022</p>
+                        <p style="color:#6ee7b7;font-weight:700;">Score: 68%</p>
+                    </div>
+                </div>
+                <div class="edu-item">
+                    <div class="edu-badge badge-10">10</div>
+                    <div class="edu-info">
+                        <h3>Matriculation (10th)</h3>
+                        <p>CDT Vidya Mandir &nbsp;|&nbsp; 2020</p>
+                        <p style="color:#fde68a;font-weight:700;">Score: 79.5%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── PROJECTS ── -->
+        <div class="card projects">
+            <div class="card-title">🚀 Projects</div>
+            <div class="project-list">
+                <div class="project-item">
+                    <div class="project-header">
+                        <div class="project-dot" style="background:var(--cyan);"></div>
+                        <h3>Student Management System</h3>
+                    </div>
+                    <p>Developed a system to manage student records with full CRUD operations, ensuring efficient data
+                        handling.</p>
+                    <div class="tech-tags">
+                        <span class="tag" style="background:rgba(236,72,153,0.2);color:#f9a8d4;">Java</span>
+                        <span class="tag" style="background:rgba(16,185,129,0.2);color:#6ee7b7;">MySQL</span>
+                        <span class="tag" style="background:rgba(6,182,212,0.2);color:#67e8f9;">CRUD</span>
+                    </div>
+                </div>
+                <div class="project-item">
+                    <div class="project-header">
+                        <div class="project-dot" style="background:var(--pink);"></div>
+                        <h3>Personal Portfolio Website</h3>
+                    </div>
+                    <p>Designed and developed a responsive portfolio website with modern UI/UX principles.</p>
+                    <div class="tech-tags">
+                        <span class="tag" style="background:rgba(249,115,22,0.2);color:#fdba74;">HTML</span>
+                        <span class="tag" style="background:rgba(99,102,241,0.2);color:#a5b4fc;">CSS</span>
+                        <span class="tag" style="background:rgba(245,158,11,0.2);color:#fde68a;">Responsive</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── STATS ── -->
+        <div class="card stats">
+            <div class="card-title">📊 Snapshot</div>
+            <div class="stats-grid">
+                <div class="stat-box" style="background:rgba(124,58,237,0.12);border-color:rgba(124,58,237,0.25);">
+                    <div class="stat-number" style="color:#c084fc;">7</div>
+                    <div class="stat-label">Languages &amp; Skills</div>
+                </div>
+                <div class="stat-box" style="background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.25);">
+                    <div class="stat-number" style="color:#6ee7b7;">2</div>
+                    <div class="stat-label">Projects Built</div>
+                </div>
+                <div class="stat-box" style="background:rgba(245,158,11,0.12);border-color:rgba(245,158,11,0.25);">
+                    <div class="stat-number" style="color:#fde68a;">8.0</div>
+                    <div class="stat-label">Current CGPA</div>
+                </div>
+                <div class="stat-box" style="background:rgba(236,72,153,0.12);border-color:rgba(236,72,153,0.25);">
+                    <div class="stat-number" style="color:#f9a8d4;">4</div>
+                    <div class="stat-label">Core Strengths</div>
+                </div>
+                <div class="stat-box" style="background:rgba(6,182,212,0.12);border-color:rgba(6,182,212,0.25);">
+                    <div class="stat-number" style="color:#67e8f9;">2026</div>
+                    <div class="stat-label">Graduation Year</div>
+                </div>
+                <div class="stat-box" style="background:rgba(239,68,68,0.12);border-color:rgba(239,68,68,0.25);">
+                    <div class="stat-number" style="color:#fca5a5;">3</div>
+                    <div class="stat-label">Institutions</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════
+       🤖  AI CHATBOT WIDGET
+  ══════════════════════════════════════════ -->
+
+    <!-- Floating Action Button -->
+    <button id="chat-fab" title="Ask AI about Dinesh" onclick="toggleChat()">
+        🤖
+        <span class="fab-badge"></span>
+    </button>
+
+    <!-- Chat Window -->
+    <div id="chat-window" class="hidden">
+        <div class="chat-header">
+            <div class="chat-avatar">🤖</div>
+            <div class="chat-header-info">
+                <h3>Ask Dinesh's AI</h3>
+                <span>● Powered by Groq · LLaMA 3</span>
+            </div>
+            <button class="chat-close" onclick="toggleChat()">✕</button>
+        </div>
+
+        <div id="chat-messages">
+            <div class="msg bot">👋 Hi! I'm Dinesh's AI assistant. I know everything about his resume — skills,
+                projects, education and more. Ask me anything!</div>
+        </div>
+
+        <div class="suggestions" id="suggestions">
+            <span class="chip" onclick="askChip(this)">What skills does he have?</span>
+            <span class="chip" onclick="askChip(this)">Tell me about his projects</span>
+            <span class="chip" onclick="askChip(this)">What's his CGPA?</span>
+            <span class="chip" onclick="askChip(this)">Is he open to jobs?</span>
+        </div>
+
+        <div class="chat-input-area">
+            <textarea id="chat-input" rows="1" placeholder="Ask about Dinesh…" onkeydown="handleKey(event)"
+                oninput="autoResize(this)"></textarea>
+            <button id="chat-send" onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+
+    <script>
+        // ── Configuration ──────────────────────────────────────────────
+        const GROQ_API_KEY = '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';
+        const GROQ_MODEL = 'llama3-8b-8192';
+
+        // ── Resume context (system prompt) ────────────────────────────
+        const SYSTEM_PROMPT = `You are an intelligent AI assistant embedded in the personal portfolio website of Dinesh Kumar Nayak. You answer questions about Dinesh based on his resume. Be friendly, concise and professional. Always respond in 2-4 sentences max unless more detail is needed.
+
+=== RESUME DATA ===
+
+Name: Dinesh Kumar Nayak
+Email: dinesh@example.com
+Phone: +91-XXXXXXXXXX
+
+Career Objective:
+Motivated B.Tech student seeking an opportunity to apply programming and technical skills to contribute effectively to organizational growth while enhancing professional knowledge.
+
+Education:
+1. B.Tech Engineering — Engineering College (Your College Name), 2022–2026, CGPA: 8.0 (Pursuing)
+2. 12th (Intermediate) — Binayak College, 2022, Score: 68%
+3. 10th (Matriculation) — CDT Vidya Mandir, 2020, Score: 79.5%
+
+Technical Skills:
+- Python
+- Java
+- C++
+- HTML
+- CSS
+- MySQL
+- C
+
+Projects:
+1. Student Management System
+   - Developed a system to manage student records using Java and MySQL with basic CRUD operations.
+   - Technologies: Java, MySQL
+
+2. Personal Portfolio Website
+   - Designed and developed a responsive portfolio website using HTML and CSS.
+   - Technologies: HTML, CSS
+
+Strengths:
+- Quick Learner
+- Problem Solving Skills
+- Team Player
+- Good Communication
+
+Status: Open to Opportunities (actively looking for internships/jobs)
+
+=== END RESUME DATA ===
+
+If someone asks about something not in the resume (like hobbies, salary expectations, etc.), politely say you don't have that info and suggest they contact Dinesh directly at dinesh@example.com.`;
+
+        // ── State ──────────────────────────────────────────────────────
+        let chatOpen = false;
+        let isLoading = false;
+        const history = [];
+
+        // ── Toggle chat ────────────────────────────────────────────────
+        function toggleChat() {
+            chatOpen = !chatOpen;
+            const win = document.getElementById('chat-window');
+            chatOpen ? win.classList.remove('hidden') : win.classList.add('hidden');
+            if (chatOpen) {
+                setTimeout(() => document.getElementById('chat-input').focus(), 250);
+            }
+        }
+
+        // ── Chip shortcuts ─────────────────────────────────────────────
+        function askChip(el) {
+            const text = el.textContent;
+            document.getElementById('suggestions').style.display = 'none';
+            appendMessage('user', text);
+            callGroq(text);
+        }
+
+        // ── Key handler ────────────────────────────────────────────────
+        function handleKey(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        }
+
+        // ── Auto-resize textarea ───────────────────────────────────────
+        function autoResize(el) {
+            el.style.height = 'auto';
+            el.style.height = Math.min(el.scrollHeight, 80) + 'px';
+        }
+
+        // ── Send message ───────────────────────────────────────────────
+        function sendMessage() {
+            if (isLoading) return;
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            input.style.height = 'auto';
+            document.getElementById('suggestions').style.display = 'none';
+            appendMessage('user', text);
+            callGroq(text);
+        }
+
+        // ── Append message bubble ──────────────────────────────────────
+        function appendMessage(role, text) {
+            const msgs = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = 'msg ' + role;
+            div.textContent = text;
+            msgs.appendChild(div);
+            msgs.scrollTop = msgs.scrollHeight;
+            history.push({ role: role === 'bot' ? 'assistant' : 'user', content: text });
+            return div;
+        }
+
+        // ── Typing indicator ───────────────────────────────────────────
+        function showTyping() {
+            const msgs = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = 'typing-dots';
+            div.id = 'typing';
+            div.innerHTML = '<span></span><span></span><span></span>';
+            msgs.appendChild(div);
+            msgs.scrollTop = msgs.scrollHeight;
+        }
+        function hideTyping() {
+            const t = document.getElementById('typing');
+            if (t) t.remove();
+        }
+
+        // ── Call Groq API ──────────────────────────────────────────────
+        async function callGroq(userText) {
+            isLoading = true;
+            document.getElementById('chat-send').disabled = true;
+            showTyping();
+
+            const messages = [
+                { role: 'system', content: SYSTEM_PROMPT },
+                ...history.slice(-10).filter(m => m.role !== 'assistant' || history.indexOf(m) < history.length - 1),
+                { role: 'user', content: userText }
+            ];
+
+            try {
+                const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${GROQ_API_KEY}`
+                    },
+                    body: JSON.stringify({
+                        model: GROQ_MODEL,
+                        messages: messages,
+                        max_tokens: 300,
+                        temperature: 0.7
+                    })
+                });
+
+                const data = await res.json();
+
+                if (data.choices && data.choices[0]) {
+                    const reply = data.choices[0].message.content.trim();
+                    hideTyping();
+                    appendMessage('bot', reply);
+                } else {
+                    hideTyping();
+                    appendMessage('bot', '⚠️ Sorry, I got an unexpected response. Please try again.');
+                    console.error('Groq error:', data);
+                }
+            } catch (err) {
+                hideTyping();
+                appendMessage('bot', '⚠️ Connection error. Please check your internet and try again.');
+                console.error('Fetch error:', err);
+            } finally {
+                isLoading = false;
+                document.getElementById('chat-send').disabled = false;
+            }
+        }
+    </script>
+
+</body>
+
+</html>
